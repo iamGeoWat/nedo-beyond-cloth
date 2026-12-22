@@ -1,0 +1,15 @@
+reference: implicit, converged       compression mean 0.103% max 2.38% settled 0.100%   height 18.1 cm   jitter 23.02 cm/s   closest 0.10   (51.9 s)
+position-based fluids, B=5           compression mean 0.502% max 46.50% settled 0.547%   height 46.8 cm   jitter 134.32 cm/s   closest 0.01   (1.6 s)
+NeDO 5 x 1, B=5                      blew up
+L-BFGS 5 x 1, B=5                    blew up
+position-based fluids, B=10          compression mean 0.268% max 6.22% settled 0.262%   height 18.2 cm   jitter 29.67 cm/s   closest 0.10   (3.0 s)
+NeDO 5 x 2, B=10                     compression mean 0.092% max 5.65% settled 0.093%   height 21.1 cm   jitter 32.90 cm/s   closest 0.10   (4.2 s)
+L-BFGS 5 x 2, B=10                   blew up
+position-based fluids, B=20          compression mean 0.171% max 6.93% settled 0.173%   height 18.0 cm   jitter 26.37 cm/s   closest 0.12   (3.5 s)
+NeDO 5 x 4, B=20                     compression mean 0.107% max 4.48% settled 0.107%   height 18.8 cm   jitter 20.81 cm/s   closest 0.11   (5.7 s)
+L-BFGS 5 x 4, B=20                   compression mean 0.392% max 20.29% settled 0.284%   height 19.9 cm   jitter 22.23 cm/s   closest 0.15   (2.3 s)
+position-based fluids, B=40          compression mean 0.124% max 5.58% settled 0.125%   height 18.6 cm   jitter 33.02 cm/s   closest 0.11   (4.8 s)
+NeDO 5 x 8, B=40                     compression mean 0.100% max 2.11% settled 0.098%   height 18.2 cm   jitter 25.26 cm/s   closest 0.11   (7.8 s)
+L-BFGS 5 x 8, B=40                   compression mean 0.115% max 3.81% settled 0.104%   height 19.1 cm   jitter 20.16 cm/s   closest 0.11   (3.6 s)
+position-based fluids, B=80          compression mean 0.110% max 6.48% settled 0.105%   height 18.2 cm   jitter 30.15 cm/s   closest 0.14   (9.6 s)
+position-based fluids, B=160         compression mean 0.105% max 7.78% settled 0.103%   height 18.4 cm   jitter 34.44 cm/s   closest 0.16   (19.3 s)

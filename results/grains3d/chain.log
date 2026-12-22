@@ -1,0 +1,70 @@
+== 13:21 eval_grains3d.py reference
+probe.py:65: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(value), grad.detach().masked_fill(self.pinned[:, None], 0)
+    seed 1, friction 0.5: 0.5 s simulated after 573 s, RMS speed 8.374 cm/s, residual 1e-05 N, 230 evaluations a substep
+    seed 1, friction 0.5: 1.0 s simulated after 986 s, RMS speed 4.505 cm/s, residual 1e-05 N, 232 evaluations a substep
+    seed 1, friction 0.5: 1.5 s simulated after 1194 s, RMS speed 0.000 cm/s, residual 1e-05 N, 185 evaluations a substep
+    seed 1, friction 0.5: 2.0 s simulated after 1201 s, RMS speed 0.000 cm/s, residual 1e-05 N, 141 evaluations a substep
+    seed 1, friction 0.5: 2.5 s simulated after 1223 s, RMS speed 0.000 cm/s, residual 1e-05 N, 114 evaluations a substep
+reference, friction 0.5, seed 1          height 11.16 cm   runout  12.68 cm   jitter   0.000 cm/s   deepest core gap  +0.72 mm   (1235 s, residual 1e-05 N)
+    seed 2, friction 0.5: 0.5 s simulated after 108 s, RMS speed 15.757 cm/s, residual 1e-05 N, 243 evaluations a substep
+    seed 2, friction 0.5: 1.0 s simulated after 168 s, RMS speed 0.000 cm/s, residual 1e-05 N, 206 evaluations a substep
+    seed 2, friction 0.5: 1.5 s simulated after 173 s, RMS speed 0.000 cm/s, residual 1e-05 N, 140 evaluations a substep
+    seed 2, friction 0.5: 2.0 s simulated after 178 s, RMS speed 0.000 cm/s, residual 1e-05 N, 108 evaluations a substep
+    seed 2, friction 0.5: 2.5 s simulated after 185 s, RMS speed 0.000 cm/s, residual 1e-05 N, 89 evaluations a substep
+reference, friction 0.5, seed 2          height 15.78 cm   runout  12.44 cm   jitter   0.000 cm/s   deepest core gap  +0.77 mm   (190 s, residual 1e-05 N)
+    seed 3, friction 0.5: 0.5 s simulated after 72 s, RMS speed 4.388 cm/s, residual 1e-05 N, 237 evaluations a substep
+    seed 3, friction 0.5: 1.0 s simulated after 112 s, RMS speed 0.000 cm/s, residual 1e-05 N, 184 evaluations a substep
+    seed 3, friction 0.5: 1.5 s simulated after 117 s, RMS speed 0.000 cm/s, residual 1e-05 N, 127 evaluations a substep
+    seed 3, friction 0.5: 2.0 s simulated after 121 s, RMS speed 0.000 cm/s, residual 1e-05 N, 98 evaluations a substep
+    seed 3, friction 0.5: 2.5 s simulated after 126 s, RMS speed 0.000 cm/s, residual 1e-05 N, 81 evaluations a substep
+reference, friction 0.5, seed 3          height 17.18 cm   runout  12.58 cm   jitter   0.000 cm/s   deepest core gap  +0.73 mm   (130 s, residual 1e-05 N)
+    seed 4, friction 0.5: 0.5 s simulated after 52 s, RMS speed 11.924 cm/s, residual 1e-05 N, 222 evaluations a substep
+    seed 4, friction 0.5: 1.0 s simulated after 88 s, RMS speed 0.000 cm/s, residual 1e-05 N, 191 evaluations a substep
+    seed 4, friction 0.5: 1.5 s simulated after 92 s, RMS speed 0.000 cm/s, residual 1e-05 N, 131 evaluations a substep
+    seed 4, friction 0.5: 2.0 s simulated after 96 s, RMS speed 0.000 cm/s, residual 1e-05 N, 101 evaluations a substep
+    seed 4, friction 0.5: 2.5 s simulated after 100 s, RMS speed 0.000 cm/s, residual 1e-05 N, 83 evaluations a substep
+reference, friction 0.5, seed 4          height 13.63 cm   runout  12.44 cm   jitter   0.000 cm/s   deepest core gap  +0.77 mm   (104 s, residual 1e-05 N)
+== 14:09 eval_grains3d.py network results/train/g3d_w16.pt
+probe.py:65: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(value), grad.detach().masked_fill(self.pinned[:, None], 0)
+g3d_w16, 5 x 4, seed 0                   height  8.59 cm   runout  12.49 cm   jitter   0.411 cm/s   deepest core gap  +0.19 mm   (16 s, residual 7e+00 N)
+g3d_w16, 5 x 4, seed 1                   height  9.83 cm   runout  11.64 cm   jitter   0.003 cm/s   deepest core gap  +0.21 mm   (14 s, residual 5e+00 N)
+g3d_w16, 5 x 4, seed 2                   height  8.83 cm   runout  12.13 cm   jitter   1.571 cm/s   deepest core gap  +0.18 mm   (14 s, residual 5e+00 N)
+g3d_w16, 5 x 4, seed 3                   height  9.71 cm   runout  11.90 cm   jitter   1.065 cm/s   deepest core gap  +0.32 mm   (14 s, residual 6e+00 N)
+g3d_w16, 5 x 4, seed 4                   height  9.80 cm   runout  11.90 cm   jitter   0.084 cm/s   deepest core gap  +0.17 mm   (14 s, residual 6e+00 N)
+g3d_w16, 5 x 2, seed 0                   height  8.24 cm   runout  13.80 cm   jitter   1.077 cm/s   deepest core gap  +0.00 mm   (9 s, residual 8e+00 N)
+g3d_w16, 5 x 2, seed 1                   height  7.55 cm   runout  13.08 cm   jitter   0.410 cm/s   deepest core gap  +0.00 mm   (10 s, residual 8e+00 N)
+g3d_w16, 5 x 2, seed 2                   height  8.92 cm   runout  13.56 cm   jitter   0.364 cm/s   deepest core gap  +0.00 mm   (10 s, residual 8e+00 N)
+g3d_w16, 5 x 2, seed 3                   height  8.31 cm   runout  13.45 cm   jitter   0.142 cm/s   deepest core gap  +0.00 mm   (10 s, residual 8e+00 N)
+g3d_w16, 5 x 2, seed 4                   height  9.06 cm   runout  13.10 cm   jitter   0.103 cm/s   deepest core gap  +0.00 mm   (10 s, residual 8e+00 N)
+g3d_w16, 5 x 8, seed 0                   height  4.04 cm   runout  51.37 cm   jitter  14.477 cm/s   deepest core gap  +0.00 mm   (22 s, residual 2e+01 N)
+g3d_w16, 5 x 8, seed 1                   height  5.09 cm   runout  17.48 cm   jitter   3.972 cm/s   deepest core gap  +0.00 mm   (24 s, residual 7e+00 N)
+g3d_w16, 5 x 8, seed 2                   height  3.71 cm   runout  35.83 cm   jitter  16.667 cm/s   deepest core gap  +0.00 mm   (23 s, residual 7e+00 N)
+g3d_w16, 5 x 8, seed 3                   height 11.72 cm   runout  11.18 cm   jitter   0.000 cm/s   deepest core gap  +0.00 mm   (24 s, residual 7e+00 N)
+g3d_w16, 5 x 8, seed 4                   height  4.01 cm   runout  77.28 cm   jitter  15.792 cm/s   deepest core gap  +0.00 mm   (19 s, residual 2e+01 N)
+g3d_w16, 5 x 4, no truncation, seed 0    height  5.73 cm   runout  22.12 cm   jitter   0.239 cm/s   deepest core gap  -1.57 mm   (9 s, residual 2e+01 N)
+g3d_w16, 5 x 4, no truncation, seed 1    height  6.42 cm   runout  21.99 cm   jitter   0.524 cm/s   deepest core gap  -0.63 mm   (11 s, residual 1e+01 N)
+g3d_w16, 5 x 4, no truncation, seed 2    height  6.11 cm   runout  23.55 cm   jitter   0.354 cm/s   deepest core gap  -1.74 mm   (10 s, residual 2e+01 N)
+g3d_w16, 5 x 4, no truncation, seed 3    height  5.97 cm   runout  24.41 cm   jitter   0.417 cm/s   deepest core gap  -0.74 mm   (10 s, residual 1e+01 N)
+g3d_w16, 5 x 4, no truncation, seed 4    height  6.13 cm   runout  20.99 cm   jitter   0.340 cm/s   deepest core gap  -1.23 mm   (10 s, residual 2e+01 N)
+== 14:14 eval_grains3d.py xpbd
+XPBD gs, B=60, seed 3                    height  7.34 cm   runout  13.06 cm   jitter   0.556 cm/s   deepest core gap  +0.21 mm   (50 s)
+XPBD gs, B=60, seed 4                    height  8.62 cm   runout  13.85 cm   jitter   0.815 cm/s   deepest core gap  +0.54 mm   (45 s)
+== 14:15 eval_grains3d.py lbfgs
+probe.py:65: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(value), grad.detach().masked_fill(self.pinned[:, None], 0)
+L-BFGS, 5 x 4, seed 0                    height 358.93 cm   runout 1153.97 cm   jitter 334.604 cm/s   deepest core gap  -2.12 mm   (6 s, residual 3e+01 N)
+L-BFGS, 5 x 4, seed 1                    height 205.60 cm   runout 441.74 cm   jitter 221.371 cm/s   deepest core gap  -2.49 mm   (6 s, residual 1e+01 N)
+L-BFGS, 5 x 4, seed 2                    height 375.28 cm   runout 939.76 cm   jitter 342.029 cm/s   deepest core gap  -1.15 mm   (6 s, residual 2e+01 N)
+L-BFGS, 5 x 4, seed 3                    height 240.96 cm   runout 465.71 cm   jitter 234.324 cm/s   deepest core gap  -1.80 mm   (6 s, residual 2e+01 N)
+L-BFGS, 5 x 4, seed 4                    height 303.23 cm   runout 734.52 cm   jitter 288.083 cm/s   deepest core gap  -1.08 mm   (6 s, residual 4e+01 N)
+L-BFGS, 5 x 8, seed 0                    height  4.94 cm   runout  47.46 cm   jitter   0.000 cm/s   deepest core gap  -0.20 mm   (7 s, residual 3e+00 N)
+L-BFGS, 5 x 8, seed 1                    height  4.69 cm   runout  49.42 cm   jitter   0.000 cm/s   deepest core gap  +0.32 mm   (7 s, residual 2e+00 N)
+L-BFGS, 5 x 8, seed 2                    height  4.96 cm   runout  48.31 cm   jitter   0.000 cm/s   deepest core gap  +0.22 mm   (8 s, residual 3e+00 N)
+L-BFGS, 5 x 8, seed 3                    height  5.05 cm   runout  50.72 cm   jitter   0.000 cm/s   deepest core gap  -0.05 mm   (8 s, residual 3e+00 N)
+L-BFGS, 5 x 8, seed 4                    height  4.96 cm   runout  51.23 cm   jitter   0.000 cm/s   deepest core gap  +0.29 mm   (8 s, residual 2e+00 N)
+== 14:16 done

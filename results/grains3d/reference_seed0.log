@@ -1,0 +1,15 @@
+probe.py:65: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(value), grad.detach().masked_fill(self.pinned[:, None], 0)
+    seed 0, friction 0.5: 0.5 s simulated after 97 s, RMS speed 19.844 cm/s, residual 1e-05 N, 229 evaluations a substep
+    seed 0, friction 0.5: 1.0 s simulated after 203 s, RMS speed 0.358 cm/s, residual 1e-05 N, 214 evaluations a substep
+    seed 0, friction 0.5: 1.5 s simulated after 266 s, RMS speed 0.000 cm/s, residual 1e-05 N, 161 evaluations a substep
+    seed 0, friction 0.5: 2.0 s simulated after 291 s, RMS speed 0.000 cm/s, residual 1e-05 N, 123 evaluations a substep
+    seed 0, friction 0.5: 2.5 s simulated after 314 s, RMS speed 0.000 cm/s, residual 1e-05 N, 100 evaluations a substep
+reference, friction 0.5, seed 0          height 11.16 cm   runout  12.62 cm   jitter   0.000 cm/s   deepest core gap  +0.79 mm   (388 s, residual 1e-05 N)
+    seed 0, friction 0: 0.5 s simulated after 372 s, RMS speed 87.988 cm/s, residual 2e-05 N, 169 evaluations a substep
+    seed 0, friction 0: 1.0 s simulated after 380 s, RMS speed 87.978 cm/s, residual 2e-05 N, 88 evaluations a substep
+    seed 0, friction 0: 1.5 s simulated after 386 s, RMS speed 87.978 cm/s, residual 2e-05 N, 60 evaluations a substep
+    seed 0, friction 0: 2.0 s simulated after 397 s, RMS speed 87.978 cm/s, residual 2e-05 N, 46 evaluations a substep
+    seed 0, friction 0: 2.5 s simulated after 409 s, RMS speed 87.978 cm/s, residual 2e-05 N, 37 evaluations a substep
+reference, no friction, seed 0           height  2.00 cm   runout 331.64 cm   jitter  87.978 cm/s   deepest core gap  +0.73 mm   (422 s, residual 2e-05 N)

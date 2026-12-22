@@ -1,0 +1,110 @@
+{
+ "XPBD small steps, jacobi, B=20": {
+  "finite": true,
+  "height_cm": 5.105224598201053,
+  "runout_cm": 14.499993159012059,
+  "jitter_cm_s": 1.332881062330688,
+  "deepest_core_gap_mm": 0.16441970570719305,
+  "squeeze_mm": 0.04656088084602332,
+  "seconds": 9.8
+ },
+ "XPBD small steps, jacobi, B=40": {
+  "finite": true,
+  "height_cm": 6.014293367999145,
+  "runout_cm": 14.259013946104341,
+  "jitter_cm_s": 0.9768836721950754,
+  "deepest_core_gap_mm": 0.4386512588150874,
+  "squeeze_mm": 0.024504549217705087,
+  "seconds": 38.9
+ },
+ "XPBD small steps, jacobi, B=60": {
+  "finite": true,
+  "height_cm": 6.868129297556075,
+  "runout_cm": 14.066538943701978,
+  "jitter_cm_s": 1.28403380197501,
+  "deepest_core_gap_mm": 0.44232919050027525,
+  "squeeze_mm": 0.02076977619222327,
+  "seconds": 27.1
+ },
+ "XPBD small steps, jacobi, B=100": {
+  "finite": true,
+  "height_cm": 6.882548964527651,
+  "runout_cm": 14.485728862329536,
+  "jitter_cm_s": 0.7762819694716157,
+  "deepest_core_gap_mm": 0.5290785225502761,
+  "squeeze_mm": 0.01871912244478341,
+  "seconds": 51.9
+ },
+ "XPBD small steps, jacobi, B=200": {
+  "finite": true,
+  "height_cm": 7.332065138219096,
+  "runout_cm": 15.797493092517028,
+  "jitter_cm_s": 0.4448641965389441,
+  "deepest_core_gap_mm": 0.538774513453754,
+  "squeeze_mm": 0.016334520155452215,
+  "seconds": 54.8
+ },
+ "XPBD small steps, gs, B=20": {
+  "finite": true,
+  "height_cm": 7.074818513836161,
+  "runout_cm": 14.601771044067913,
+  "jitter_cm_s": 1.8302073401606993,
+  "deepest_core_gap_mm": 0.6764750016478374,
+  "squeeze_mm": 0.017156350700064996,
+  "seconds": 50.4
+ },
+ "XPBD small steps, gs, B=40": {
+  "finite": true,
+  "height_cm": 8.222800161482054,
+  "runout_cm": 13.96977234955236,
+  "jitter_cm_s": 1.9375210192549275,
+  "deepest_core_gap_mm": 0.47825841889240045,
+  "squeeze_mm": 0.010060256183506857,
+  "seconds": 69.0
+ },
+ "XPBD small steps, gs, B=60": {
+  "finite": true,
+  "height_cm": 7.65712992789394,
+  "runout_cm": 13.698334936832692,
+  "jitter_cm_s": 1.4384146749011255,
+  "deepest_core_gap_mm": 0.31568000217624403,
+  "squeeze_mm": 0.00915152223918214,
+  "seconds": 107.6
+ },
+ "XPBD small steps, gs, B=100": {
+  "finite": true,
+  "height_cm": 8.4509692505761,
+  "runout_cm": 13.95007067683616,
+  "jitter_cm_s": 1.9232963657072517,
+  "deepest_core_gap_mm": 0.41739929423234046,
+  "squeeze_mm": 0.008149570049733207,
+  "seconds": 144.0
+ },
+ "XPBD small steps, gs, B=320": {
+  "finite": true,
+  "height_cm": 7.487187797956135,
+  "runout_cm": 16.54621866842293,
+  "jitter_cm_s": 2.480929269597281,
+  "deepest_core_gap_mm": 0.2619915381086354,
+  "squeeze_mm": 0.006510776878315243,
+  "seconds": 462.3
+ },
+ "reference, friction 0.5": {
+  "finite": true,
+  "height_cm": 8.792836590941183,
+  "runout_cm": 12.87605581455558,
+  "jitter_cm_s": 2.1772267441202575,
+  "deepest_core_gap_mm": 0.6945359713856607,
+  "squeeze_mm": 0.005850420373080227,
+  "seconds": 2972.5
+ },
+ "reference, no friction": {
+  "finite": true,
+  "height_cm": 1.9995639999999961,
+  "runout_cm": 216.93475320111344,
+  "jitter_cm_s": 88.04933065937385,
+  "deepest_core_gap_mm": 0.7315815074597707,
+  "squeeze_mm": 0.004360000007061776,
+  "seconds": 376.8
+ }
+}

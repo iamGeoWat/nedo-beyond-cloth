@@ -1,0 +1,24 @@
+== 14:36 eval_grains3d.py table g3d_w32
+reference, friction 0.5              height 13.78 +- 2.71 cm   runout 12.55 +- 0.11 cm   jitter  0.000 cm/s   worst core gap +0.72 mm     409 s a run
+XPBD jacobi, B=20                    height  4.69 +- 0.21 cm   runout 15.20 +- 0.18 cm   jitter  0.989 cm/s   worst core gap +0.02 mm       6 s a run
+XPBD jacobi, B=60                    height  5.97 +- 0.34 cm   runout 14.30 +- 0.14 cm   jitter  0.822 cm/s   worst core gap +0.25 mm     115 s a run
+XPBD jacobi, B=100                   height  6.65 +- 0.39 cm   runout 14.50 +- 0.41 cm   jitter  0.897 cm/s   worst core gap +0.35 mm     122 s a run
+XPBD gs, B=20                        height  6.58 +- 0.19 cm   runout 14.32 +- 0.24 cm   jitter  0.977 cm/s   worst core gap +0.62 mm      18 s a run
+XPBD gs, B=60                        height  7.87 +- 0.53 cm   runout 13.65 +- 0.34 cm   jitter  0.727 cm/s   worst core gap +0.21 mm      50 s a run
+XPBD gs, B=320                       height  7.46 +- 0.34 cm   runout 16.47 +- 0.17 cm   jitter  0.075 cm/s   worst core gap +0.26 mm     360 s a run
+g3d_w32, 5 x 2                       height  7.76 +- 1.81 cm   runout 17.90 +- 4.99 cm   jitter  2.582 cm/s   worst core gap +0.00 mm       7 s a run
+g3d_w32, 5 x 4                       height 11.10 +- 0.66 cm   runout 13.74 +- 0.67 cm   jitter  2.548 cm/s   worst core gap +0.00 mm      10 s a run
+g3d_w32, 5 x 8                       height 13.50 +- 6.56 cm   runout 15.34 +- 2.19 cm   jitter  5.833 cm/s   worst core gap +0.00 mm      15 s a run
+g3d_w32, 5 x 4, no truncation        height  7.32 +- 0.45 cm   runout 24.40 +- 1.26 cm   jitter  0.730 cm/s   worst core gap -0.80 mm       6 s a run
+g3d_w32, 5 x 4, truncation at the end height 11.54 +- 2.18 cm   runout 14.63 +- 0.63 cm   jitter  2.559 cm/s   worst core gap +0.00 mm       7 s a run
+g3d_w32, 5 x 8, truncation at the end height 13.84 +- 1.77 cm   runout 15.66 +- 0.42 cm   jitter  4.953 cm/s   worst core gap +0.00 mm      10 s a run
+L-BFGS, 5 x 4                        height 296.80 +- 73.31 cm   runout 747.14 +- 306.29 cm   jitter 284.082 cm/s   worst core gap -2.49 mm       6 s a run
+L-BFGS, 5 x 8                        height  4.92 +- 0.14 cm   runout 49.43 +- 1.59 cm   jitter  0.000 cm/s   worst core gap -0.20 mm       8 s a run
+reference, no friction, seed 0           height  2.00 cm   runout 331.64 cm   jitter  87.978 cm/s   deepest core gap  +0.73 mm   (422 s, residual 2e-05 N)
+
+part A (the test is sound): holds   reference jitter 0.000 cm/s (below 1), height 13.78 cm (at least 6), without friction 2.00 cm (below 4)
+part B (it works): FAILS   height 11.10 cm (-19.4%, within 10), runout 13.74 cm (+9.4%, within 10), jitter 2.548 cm/s (below 2), worst core gap +0.00 mm (no overlap)
+part C against XPBD Jacobi 60: 0 of 3   shape error against the reference 0.289 vs 0.707 (win), against XPBD's limit 0.653 vs 0.332 (no win);  overlap: tie or loss;  jitter 2.548 vs 0.822 cm/s (no win)
+part C against XPBD Jacobi 100: 0 of 3   shape error against the reference 0.289 vs 0.673 (win), against XPBD's limit 0.653 vs 0.228 (no win);  overlap: tie or loss;  jitter 2.548 vs 0.897 cm/s (no win)
+part C (it pays): FAILS
+THE GATE: NOT PASSED

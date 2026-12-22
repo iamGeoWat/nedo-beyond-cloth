@@ -1,0 +1,14 @@
+
+== P10 pile, k dt^2/m = 2.5  (6.5 s)  condition_jacobi=inf  min_eig=-58.4  inertia_share=0.387  span_over_energy=0.0111  active_contacts=342
+   gd               r_5=9.14e-02  r_10=3.15e-02  r_20=5.93e-03  r_40=2.48e-04
+   jacobi           r_5=3.58e-01  r_10=9.36e-01  r_20=4.25e-01  r_40=2.36e-01
+   jacobi_momentum  r_5=1.40e+02  r_10=3.89e+02  r_20=2.20e+03  r_40=2.93e+03
+   newton_pcg       r_5=9.72e-02  r_10=9.81e-02  r_20=3.76e-03  r_40=1.30e-10
+   lbfgs            r_5=1.03e-01  r_10=9.12e-04  r_20=3.77e-07  r_40=6.11e-11
+   nedo             r_5=1.34e-02  r_10=2.94e-04  r_20=3.48e-07  r_40=1.18e-10
+   xpbd_gs          r_5=2.67e-02  r_10=1.41e-03  r_20=8.24e-04  r_40=8.23e-04
+   xpbd_jacobi      r_5=1.42e-01  r_10=6.79e-02  r_20=3.89e-02  r_40=6.04e-02
+   closed_loop, 5 updates per step: {'blew_up_at_step': None, 'median_gap': 0.01568760260208305, 'worst_gap': 0.02952068257717472, 'smallest_core_gap': -0.0035579627183653286}
+   closed_loop, 10 updates per step: {'blew_up_at_step': None, 'median_gap': 0.00022845625404225014, 'worst_gap': 0.0005049621328035646, 'smallest_core_gap': -0.00227088526554401}
+   closed_loop_truncated, 5 updates per step: {'blew_up_at_step': None, 'median_gap': 0.05044017728064303, 'worst_gap': 0.13438130004470986, 'smallest_core_gap': -5.551115123125783e-17}
+   closed_loop_truncated, 10 updates per step: {'blew_up_at_step': None, 'median_gap': 0.011052465841922854, 'worst_gap': 0.12096926825471102, 'smallest_core_gap': -2.498001805406602e-16}

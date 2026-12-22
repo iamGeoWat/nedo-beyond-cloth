@@ -1,0 +1,4 @@
+XPBD small steps, Jacobi, B=80     deepest core gap   -0.28 mm   squeeze 0.186 mm   height 37.3 cm   jitter 2.02 cm/s   (5.6 s)
+XPBD small steps, Jacobi, B=160    deepest core gap   -0.58 mm   squeeze 0.159 mm   height 37.0 cm   jitter 1.27 cm/s   (9.4 s)
+XPBD small steps, Jacobi, B=320    deepest core gap   -0.44 mm   squeeze 0.147 mm   height 36.9 cm   jitter 1.67 cm/s   (16.8 s)
+XPBD small steps, Gauss-Seidel, B=80 deepest core gap   -0.02 mm   squeeze 0.039 mm   height 37.8 cm   jitter 0.28 cm/s   (30.0 s)

@@ -1,0 +1,15 @@
+NeDO beyond cloth: an independent probe
+Copyright 2026 Xikai Liu
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains material from the Neural Deformable Optimizer (NeDO) project,
+https://github.com/zhojyu/nedo, Apache License 2.0, by Jingyu Zhou, Chenyang Zhou, Junjie Cao,
+Miles Macklin and Anka He Chen:
+
+- third_party/nedo_official/nedo_2026-12-05.pt is the pretrained checkpoint published in that
+  repository as checkpoints/2026-12-05.pt, unmodified (tree df8f8945dabcc45cb35e5b664cddb71f00b40c61).
+- nedo_net.py is a CPU-only PyTorch port of that repository's nedo/nn/network.py, written for this
+  study. The class NaturalOptimizer in the same file is a modification that is not part of NeDO.
+
+Everything else (energies, baselines, training and evaluation code, results, text) was written for this study.

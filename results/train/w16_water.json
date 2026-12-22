@@ -1,0 +1,17 @@
+{
+ "10": {
+  "mean_compression_pct": 0.09805665282618985,
+  "max_compression_pct": 13.292332277983899,
+  "settled_compression_pct": 0.1104297412473673,
+  "height_cm": 102.11413066249892,
+  "jitter_cm_s": 162.79280850372595,
+  "closest_pair_in_spacings": 0.10232727845511867,
+  "finite": true
+ },
+ "20": {
+  "finite": false
+ },
+ "40": {
+  "finite": false
+ }
+}

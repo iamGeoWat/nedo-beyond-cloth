@@ -1,0 +1,20 @@
+
+== P12 water as particles (SPH column), compression about 3%  (39.7 s)  condition_jacobi=4.51  min_eig=94.6  inertia_share=0.349  span_over_energy=0.00616
+   gd               r_5=1.20e-01  r_10=7.25e-02  r_20=2.85e-02  r_40=4.99e-03
+   jacobi           r_5=1.25e-02  r_10=1.02e-03  r_20=1.07e-04  r_40=1.87e-04
+   jacobi_momentum  r_5=4.33e-04  r_10=2.04e-03  r_20=3.34e-04  r_40=1.01e-02
+   newton_pcg       r_5=3.02e-03  r_10=3.04e-03  r_20=4.79e-07  r_40=1.00e-12
+   lbfgs            r_5=6.24e-01  r_10=6.42e-02  r_20=1.55e-03  r_40=2.28e-08
+   nedo             r_5=1.69e-02  r_10=1.27e-03  r_20=9.11e-06  r_40=7.74e-10
+   closed_loop, 5 updates per step: {'blew_up_at_step': None, 'median_gap': 0.024700298802773742, 'worst_gap': 0.04064293675571834}
+   closed_loop, 10 updates per step: {'blew_up_at_step': None, 'median_gap': 0.0011077419110051487, 'worst_gap': 0.0022577748168789973}
+
+== P12 water as particles (SPH column), compression about 0.3%  (42.4 s)  condition_jacobi=inf  min_eig=-59.9  inertia_share=0.248  span_over_energy=0.00884
+   gd               r_5=2.89e-01  r_10=1.61e-01  r_20=6.68e-02  r_40=1.59e-02
+   jacobi           r_5=3.02e-01  r_10=1.05e-01  r_20=2.60e-02  r_40=4.14e-03
+   newton_pcg       r_5=1.27e-01  r_10=1.02e-01  r_20=3.86e-03  r_40=5.96e-09
+   lbfgs            r_5=2.72e-01  r_10=2.06e-02  r_20=1.95e-04  r_40=1.85e-08
+   nedo             r_5=6.33e-02  r_10=1.01e-02  r_20=4.14e-04  r_40=2.32e-06
+   jacobi_momentum  r_5=5.78e+01  r_10=9.11e+03  r_20=6.60e+21  r_40=3.08e+63
+   closed_loop, 5 updates per step: {'blew_up_at_step': None, 'median_gap': 0.06947596237204925, 'worst_gap': 0.08623016500731195}
+   closed_loop, 10 updates per step: {'blew_up_at_step': None, 'median_gap': 0.013122868893004533, 'worst_gap': 0.06003666688924871}

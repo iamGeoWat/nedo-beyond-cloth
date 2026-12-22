@@ -1,0 +1,471 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\newcommand{\kdt}{k\,\Delta t^{2}/m}
+\newcommand{\sci}[2]{#1\!\times\!10^{#2}}
+
+\title{A Learned Cloth Optimizer Outside Cloth:\\
+An Independent Probe of NeDO on Ropes, Membranes, Particles, Water and Sand}
+\author{Xikai Liu}
+\date{Draft of 21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Neural Deformable Optimizer (NeDO) is a 114-thousand-parameter network that replaces the update rule of an
+implicit-Euler solver for cloth and reads nothing from the scene but energy gradients. Its authors show that one
+set of weights also handles volumetric elastic bodies. We ask how far that goes, with the released weights on a
+laptop CPU and energies we wrote ourselves, every prediction written down before its run.
+Three findings. (1) Unchanged, the network converges on every problem with an inertia term that we tried: ropes,
+pressurised membranes, soft particles given no edges at all, and water as SPH particles. It is clearly ahead of classical
+solvers only on cloth near its training setting and on particles whose contacts switch within a step; on ropes and membranes Newton with
+preconditioned conjugate gradients is 5 to 54 times closer to the solution after ten evaluations.
+(2) Its limit is conditioning, not the kind of problem: larger time steps and stiffer contacts degrade it at the
+rate of the best classical first-order methods, it diverges at contact stiffness $\kdt=250$, and it fails without an
+inertia term (statics, Poisson, a height-field wave equation).
+(3) A 3{,}574-parameter network of the same design can be trained from scratch for particles without labels in
+20 to 90 minutes on the CPU, after three changes to the recipe. In two dimensions without friction it matches the
+released network frame for frame. On the test we registered as decisive, three-dimensional heaps with friction, it
+fails: the heaps come out 19 to 32\% too low, and its results change erratically with the number of updates.
+We report the failures, one unsound test of our own, and the corrections in full.
+\end{abstract}
+
+\section{Introduction}
+
+NeDO \cite{nedo} keeps the loop of an implicit solver and learns only the update: a small graph network maps the
+current gradient, the previous gradient and the previous update of every vertex to the next update, with one step
+scale shared by the mesh. It is trained without a teacher, the incremental potential being the loss, on fifteen
+single-layer garments. Because the network sees only gradients, its authors point out that new energies need no
+retraining, and they demonstrate stitching, plasticity and tetrahedral elastic bodies with the same weights. The
+released code was ported to several other platforms within days, and its authors state that they are extending it
+to rigid and articulated bodies.
+
+This invites a plain question that the paper does not answer: \emph{with the released weights, where does the
+method stop working, and where does it stop being better than what one would use anyway?} We also ask whether the
+recipe can be repeated cheaply for a different kind of system, granular particles, where the incumbent in games is
+position-based dynamics \cite{xpbd,smallsteps}.
+
+This report is an independent probe, not a new method. Its scope is narrow and its scale is small: problems of a
+few hundred degrees of freedom, a laptop CPU, energies and baselines written by us. What it adds is breadth of
+problem type, classical baselines given the same budget, an account of cost, and tests whose criteria were fixed
+before the runs. Sections~\ref{sec:zero} to \ref{sec:frames} use the released network unchanged;
+Sections~\ref{sec:narrow} and \ref{sec:gate} train narrow networks of our own.
+
+\paragraph{Related work.} Learning the update rule of an optimizer goes back to \cite{l2l}. For physics, Metamizer
+\cite{metamizer} predicts updates from gradient history on regular grids and transfers to equations it was not
+trained on; FNOPT \cite{fnopt} iterates on cloth with a Fourier neural operator. NeDO adds irregular meshes,
+contact, and a penetration-free guarantee obtained by truncating every update \cite{dat}. Its reference solvers are
+Vertex Block Descent \cite{vbd}, L-BFGS \cite{lbfgs} and Newton's method. We are not aware of an evaluation of NeDO
+on mesh-free systems or of its failure boundaries; we found none in a search of arXiv on 21 December 2026.
+
+\section{Setup}
+
+One implicit-Euler step minimises the incremental potential \cite{baraff}
+\[
+G(x)=\tfrac{1}{2\Delta t^{2}}\lVert x-y\rVert_{M}^{2}+E(x),
+\]
+with $y$ the inertial prediction. We run the released checkpoint (\texttt{2026-12-05.pt}, 113{,}574 parameters,
+latent width 96) through our own CPU port of the released network code, weights loaded strictly. Only $E$ changes
+from problem to problem; gradients come from automatic differentiation. Unless stated, $\Delta t=1/300$~s, the
+network's training value, and there is \emph{no contact handling and no truncation}: Sections~\ref{sec:zero} and
+\ref{sec:limits} measure the optimizer, not the penetration-free guarantee.
+
+\paragraph{Measure.} The relative energy gap after $k$ updates,
+$r_k=(G(x_k)-G^\star)/(G(x_0)-G^\star)$, where $G^\star$ is the converged minimum: 1 means no progress, 0 means
+solved. One network update costs one gradient. Classical methods get the same number of gradient-sized
+evaluations: gradient descent, Jacobi iteration, Jacobi iteration with momentum tuned from the exact spectrum of
+the step (more than a practical solver knows), L-BFGS with a strong-Wolfe line search (every closure call counted),
+and an inexact Newton method with Jacobi-preconditioned conjugate gradients (one Hessian-vector product counted as one
+evaluation, re-linearised every ten). The Newton baseline uses the exact Hessian, which a production solver rarely
+has, so it is a strong baseline. Each number is the median over five steps taken along a converged trajectory.
+``Closed loop'' means the network alone advances the simulation for 60 steps.
+
+\section{The released network on other energies}
+\label{sec:zero}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/zero_shot.pdf}
+\caption{Energy gap left after ten updates of one implicit step, for the released NeDO network and two classical
+solvers given the same number of evaluations. Rows are ordered by the condition number of the Jacobi-preconditioned
+Hessian. The network was trained on cloth at 1/300~s only. Where two dots coincide one hides the other (pinned
+cloth: NeDO and Newton-PCG). Gradient descent and the two Jacobi baselines are not drawn; the text names the cases
+in which one of them is the best method.}
+\label{fig:zero}
+\end{figure}
+
+Figure~\ref{fig:zero} shows the dynamic problems. Three things stand out.
+
+\emph{The port is faithful.} On cloth near the training setting the network leaves $r_{10}=\sci{1.5}{-3}$,
+nine times less than Newton-PCG, and $\sci{8.6}{-10}$ after 40 updates.
+
+\emph{New energies work unchanged.} A rope, a closed membrane under constant pressure, the same membrane with an
+ideal-gas law (a global coupling through the enclosed volume), cloth with 40\% of its vertices pinned, soft
+repelling particles given their neighbour graph, the same particles given \emph{no edges at all}, and a column of
+water as SPH particles \cite{sph,mueller03}: on all of them $r_{10}\le\sci{1.0}{-2}$ and the closed loop is stable.
+
+\emph{It is ahead only on cloth near its training setting and on particles.} On the rope Newton-PCG is 54 times
+closer to the solution ($\sci{1.8}{-5}$ against $\sci{9.7}{-4}$), on the membranes 5 and 9 times. On pinned cloth the
+network ties with Newton-PCG, and Jacobi with tuned momentum is twice as close ($\sci{6.8}{-5}$ against
+$\sci{1.4}{-4}$). On particles the order reverses:
+$\sci{1.4}{-4}$ for the network against $\sci{8.2}{-4}$ for L-BFGS and $\sci{9.6}{-2}$ for Newton-PCG. Contacts open and
+close within one step there, which hurts methods built on a linearisation, while the network reads only gradients.
+For SPH water at about 3\% compression the network leaves $\sci{1.3}{-3}$, level with plain Jacobi iteration
+($\sci{1.0}{-3}$) and ahead of Newton-PCG ($\sci{3.0}{-3}$) and L-BFGS ($\sci{6.4}{-2}$); at about 0.3\% compression it is
+the best method, $\sci{1.0}{-2}$ against $\sci{2.1}{-2}$ for L-BFGS.
+
+\section{Where it stops}
+\label{sec:limits}
+
+\paragraph{Conditioning.} Growing the cloth's time step from 1/300~s to 1/120, 1/60 and 1/30~s raises the
+condition number from 69 to 466, to 1652, and then makes the step problem indefinite. Ten updates leave 9\%, 27\%
+and 43\% of the gap (lower rows of Figure~\ref{fig:zero}); a rope made 100 times stiffer (condition number 1840)
+leaves 14\%. The classical methods degrade alongside it and stay behind it, so the network keeps a lead of 1.2 to
+1.7 times over Newton-PCG, but none of them solves the step in ten evaluations. With ten updates a step no closed
+loop diverged; with five, the 1/30~s cloth diverged at step 59.
+
+\paragraph{No inertia term.} Without the quadratic inertia term the network fails (Table~\ref{tab:static}). It
+diverges on a spring-and-repulsion graph layout and on a discrete Poisson equation, and barely moves a cloth
+toward static equilibrium. A water surface modelled as a height field (the implicit linear wave equation on a
+$20\times20$ grid, vertical motion only) fails in the same way at all three wave speeds, although it has an inertia
+term: scalar unknowns moving along one axis appear to be outside what a network trained on three-dimensional cloth
+motion can do. Metamizer \cite{metamizer} covers that territory.
+
+\begin{table}[t]
+\centering\small
+\caption{Problems without an inertia term, and the height-field wave equation. Relative energy gap; ``div.'' means
+the gap grew beyond its starting value. Static rows give 40 and 300 evaluations, wave rows give 10.}
+\label{tab:static}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{NeDO, released} & \multicolumn{2}{c}{L-BFGS} \\
+static problem & 40 & 300 & 40 & 300 \\
+\midrule
+cloth, static equilibrium & $\sci{7.2}{-1}$ & $\sci{4.4}{-1}$ & $\sci{7.8}{-1}$ & $\sci{3.6}{-2}$ \\
+graph layout (springs and repulsion) & div. & div. & $\sci{3.3}{-2}$ & $\sci{1.0}{-12}$ \\
+Poisson, three fields at once & $\sci{1.3}{-1}$ & div. & $\sci{4.9}{-7}$ & $\sci{1.0}{-12}$ \\
+Poisson, one scalar field & div. & div. & $\sci{6.1}{-8}$ & $\sci{1.0}{-12}$ \\
+\midrule
+height-field water, $(c\,\Delta t/\Delta x)^2$ & \multicolumn{2}{c}{NeDO, 10} & Newton-PCG, 10 & L-BFGS, 10 \\
+\midrule
+2.5 & \multicolumn{2}{c}{$1.0$ (no progress)} & $\sci{4.0}{-5}$ & $\sci{1.0}{-4}$ \\
+25 & \multicolumn{2}{c}{$\sci{4.7}{-1}$} & $\sci{7.8}{-3}$ & $\sci{1.6}{-2}$ \\
+250 & \multicolumn{2}{c}{$\sci{6.3}{-1}$} & $\sci{1.3}{-2}$ & $\sci{2.6}{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Stiff contact.} We let 300 frictionless discs fall into a narrow box and settle into a pile 25 layers
+deep. Contact is a penalty on a soft shell (radius 1.0~cm) around a hard core (0.9~cm); its stiffness is expressed
+as $\kdt$, which is also how a larger time step enters. At $\kdt=25$ the bottom of the pile is squeezed by about 1\%
+of a radius. Baselines now include XPBD \cite{xpbd} with matched compliance, in Gauss--Seidel form and in Jacobi form
+with averaging (the form that parallelises). Table~\ref{tab:pile} gives the gap after ten evaluations while the pile
+compacts. At soft and medium stiffness the released network is the best method, 2.5 to 3 times ahead of L-BFGS and 4
+to 5 times ahead of XPBD Gauss--Seidel. At $\kdt=250$ it diverges within a few steps while every classical method is
+fine. Hard contact and large time steps are the same axis, and the released network sits at its soft end.
+
+\begin{table}[t]
+\centering\small
+\caption{Disc pile (two dimensions, no friction): relative energy gap after ten evaluations of one implicit step.
+The last column is the narrow network of Section~\ref{sec:narrow}, trained on this family of problems.}
+\label{tab:pile}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\kdt$ & NeDO, released & L-BFGS & XPBD Gauss--Seidel & XPBD Jacobi & narrow network (ours) \\
+\midrule
+2.5 & $\sci{2.9}{-4}$ & $\sci{9.1}{-4}$ & $\sci{1.4}{-3}$ & $\sci{6.8}{-2}$ & $\sci{1.5}{-2}$ \\
+25 & $\sci{7.0}{-3}$ & $\sci{1.8}{-2}$ & $\sci{2.9}{-2}$ & $\sci{8.1}{-2}$ & $\sci{3.3}{-2}$ \\
+250 & diverges & $\sci{2.0}{-2}$ & $\sci{1.7}{-2}$ & $\sci{5.8}{-2}$ & $\sci{4.4}{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Without a truncation it is not safe.} At $\kdt=25$ the closed loop looks converged (0.4\% of the gap
+left per step), yet hard cores overlapped by up to 3.7~cm during the run: discs passed through each other. NeDO's
+guarantee comes from truncating updates \cite{dat}, not from the network. For discs a simple rule suffices: in each
+update a disc may travel at most 0.45 of its smallest core gap, with a cap on its total travel per step. With it no
+core overlapped in six runs and the stiffest case no longer diverged, at the price of 1 to 3\% of the gap left per
+step.
+
+\section{What a frame costs}
+\label{sec:frames}
+
+Equal iterations inside one implicit step is not what a real-time application pays for. Two things are missing: the
+incumbent used the way its authors recommend, with many small steps of one pass each \cite{smallsteps}, and the
+cost of the network. We therefore compare at the level of a 1/60~s frame, giving each method $B$ passes over the
+contacts per frame. The network runs five substeps of 1/300~s with $B/5$ updates each, with the truncation, and its
+passes are counted as gradient passes only: \emph{the network itself is treated as free}, the most favourable
+accounting possible. The reference is implicit Euler at 1/300~s solved to convergence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/pile_frames.pdf}
+\caption{Disc pile simulated for 2~s, by passes over the contacts per frame, network evaluations not charged.
+Left: how much more the settled pile is squeezed than in the converged solution (1 is exact). Right: speed left in
+the pile at the end. Budgets of five passes are not drawn: L-BFGS and XPBD Gauss--Seidel diverge, the network scatters the pile, and
+XPBD Jacobi lets cores overlap by 23~mm.}
+\label{fig:frames}
+\end{figure}
+
+\paragraph{Granular pile.} With the network free (Figure~\ref{fig:frames}) the released network at ten passes is
+already closer to the converged squeeze than XPBD Jacobi at forty (2.3 times the reference against 5.6 times), and
+XPBD Jacobi levels off near 2.9 times the reference even at 320 passes, because averaging makes it converge to a
+softer answer. Against sequential Gauss--Seidel the network saves roughly half the passes. It is restless at low
+budgets: at ten passes the pile still moves at 12~cm/s, as with XPBD Jacobi, where Gauss--Seidel is at 1.4~cm/s. At
+five passes it scatters the pile.
+
+\paragraph{Water.} For the SPH column we compare with position-based fluids \cite{pbf} run with matched compliance
+and small steps (Table~\ref{tab:water}). With the network free, 20 passes give the mean compression that
+position-based fluids reach at 80 to 160, and a lower peak compression than they reach at any budget.
+
+\begin{table}[t]
+\centering\small
+\caption{SPH water column, 2~s: mean / largest compression over the run (\%). Converged reference: 0.103 / 2.38.
+``div.'' means the run diverged. At ten passes the network's column also stands 17\% too high.}
+\label{tab:water}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+passes per frame & position-based fluids & NeDO, released (network free) & L-BFGS \\
+\midrule
+5 & 0.502 / 46.5 & div. & div. \\
+10 & 0.268 / 6.2 & 0.092 / 5.7 & div. \\
+20 & 0.171 / 6.9 & 0.107 / 4.5 & 0.392 / 20.3 \\
+40 & 0.124 / 5.6 & 0.100 / 2.1 & 0.115 / 3.8 \\
+80 & 0.110 / 6.5 & & \\
+160 & 0.105 / 7.8 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The network is not free.} Timed in PyTorch on this CPU with 50{,}000 particles, one update of the
+released network costs as much as 15 to 18 passes over granular contacts, or 2 to 5 passes over SPH neighbours.
+Charged at that rate the released network has no case for granular piles (Gauss--Seidel reaches the reference in 40
+to 80 passes) and is roughly level for water. These timings are crude and an optimised kernel will differ; on cloth
+the authors report that the network takes 15.8\% of a step and collision detection 53.5\% \cite{nedo}. For particles
+the case rests on a much narrower network. The authors' ablation reports that a width of 16 loses little on cloth
+(final gradient-norm ratio 0.065 against 0.046), but only width-96 weights are released.
+
+\section{A narrow network trained for particles}
+\label{sec:narrow}
+
+We trained the released architecture at width 16 (3{,}574 parameters) from scratch, without labels, on batches of
+two-dimensional disc piles: 240 discs, random box widths, $\kdt$ drawn log-uniformly from 2 to 300. Each iteration
+unrolls two to eight updates on the current step of every pile, the loss being the incremental potential of the
+iterates normalised per pile; the piles then advance with the network's own result. The training loop is our own
+and runs on the CPU. (The authors released their training code, for garments on a CUDA GPU, on 8 December; we
+overlooked it and did not use it, so we cannot say how the two differ in effect. Their configuration file lists a schedule of
+unroll horizons and a ramp of the contact strength, neither of which we used.)
+
+Our first four runs collapsed to a network that barely moves. The fifth trained, after three changes:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \emph{A dimensionless step scale.} The update is $s\cdot\mathrm{RMS}(g)\cdot\Delta t^{2}/m\cdot d$, so that
+$s=1$ is the step that would be exact if only inertia mattered. The released network carries an absolute scale in
+metres.
+\item \emph{Imitation, then release.} For the first 1{,}500 iterations the network imitates normalised steepest
+descent with a secant line search on the true energy; the imitation weight then decays linearly to zero over
+another 1{,}500.
+\item \emph{Soft bounds on the scale.} A hard clamp has zero gradient, so a controller that reaches the lower bound
+never receives a signal again; we use penalties during training.
+\end{enumerate}
+Training took 89 minutes for 40{,}000 iterations. We did not ablate the three changes and used one training seed.
+
+\paragraph{Result.} Per step the narrow network converges worse than the released one where the released one
+works (Table~\ref{tab:pile}, last column: 4.7 times worse at $\kdt=25$, about 50 times at 2.5), roughly at the level of
+XPBD Gauss--Seidel. It does not diverge at $\kdt=250$, which its training covered. At the level of frames it is on a
+par with the released network (green and blue in Figure~\ref{fig:frames}): at 20 and 40 passes squeeze, pile height
+and absence of overlap are right, and at ten passes the pile stands 14\% too high. It does not transfer: on the SPH
+column it diverges at 20 and 40 passes, whereas the released network, trained on cloth, handles water unchanged.
+One update costs about four contact passes in PyTorch. At equal cost, 40 to 100 pass-equivalents, XPBD Jacobi is
+still squeezed 3 to 6 times too much and overlaps; Gauss--Seidel is level or better. The prospect was therefore a
+parallel solver with sequential-solver quality and a no-overlap guarantee: a modest edge, and so far only in two
+dimensions without friction.
+
+\section{The registered test: heaps with friction in three dimensions}
+\label{sec:gate}
+
+Grains without friction do not pile; they spread like a liquid. Before building anything we fixed a pass-or-stop
+test: 300 spheres that cannot rotate fall as a loose cloud onto an open floor with friction 0.5 and $\kdt=25$, and
+are followed for 3~s. \textbf{A}, the test is sound: the converged solution comes to rest as a heap at least three
+diameters high, and without friction it does not. \textbf{B}, it works: a narrow network with the truncation, 20
+gradients per frame, gives no divergence, no core overlap, mean height and runout within 10\% of the converged
+solution, and less than 2~cm/s of residual speed. \textbf{C}, it pays: at equal cost it beats XPBD Jacobi with 60
+and with 100 passes on two of shape, overlap and residual speed. Because XPBD's friction differs from the
+reference's, shape had to be better under two readings, against the converged solution and against XPBD's own
+limit. Width 16 first, width 32 once more if it failed. We gave passing a probability of 0.25, later 0.1.
+
+\paragraph{Our first version of the test was unsound.} We had copied the smoothed, lagged Coulomb potential that
+NeDO uses for cloth, in which the friction force falls smoothly to zero below a small sliding speed. The converged
+heap never came to rest: it crept at about the smoothing speed (still 0.5 to 1~cm/s after five seconds with a 1~cm/s
+smoothing width), so part A failed. A friction force that vanishes at zero sliding speed cannot hold a slope; this is a known
+property of such potentials \cite{ipc} and a defect of our test, not of heaps. We made one repair, written down
+before any network had been evaluated: every contact carries a tangential spring of half the contact stiffness
+whose force is capped at the Coulomb limit and whose elongation is remembered between steps, the standard model of
+granular simulation \cite{cundall}. Each step is still one minimisation. A pyramid of three spheres then rests,
+collapses without friction, and creeps at 0.08~cm/s if the springs' memory is switched off. The same repair added
+five initial clouds per method, because a single heap's height varied by about 9\% from run to run, as much as the
+tolerance of part B.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/heaps.pdf}
+\caption{Side views of the final heaps for two of the five initial clouds, all at one scale. Under each: height and
+residual speed. The converged solution of non-rotating spheres with true static friction stacks single-sphere spires.}
+\label{fig:heaps}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/heap_heights.pdf}
+\caption{Heap height after 3~s. Large dots are means over five initial clouds, small dots the individual clouds.
+The networks use 20 gradients per frame. No method other than the converged solver reaches the band.}
+\label{fig:heights}
+\end{figure}
+
+\paragraph{Outcome.} Part A holds on the repaired test: the converged heaps are at rest (0.000~cm/s) and
+$13.8\pm2.7$~cm high; without friction the spheres end 2.0~cm high and still moving. Part B fails
+(Figures~\ref{fig:heaps} and \ref{fig:heights}, Table~\ref{tab:gate}). The width-16 network, trained in 20 minutes,
+builds heaps that do not diverge, do not overlap and nearly rest, but they are 32\% too low. Width 32 is 19\% too
+low and restless (2.55~cm/s). Part C fails as well: the networks are closer in shape to the converged solution than
+XPBD Jacobi is, but not closer to XPBD's own limit, so by the registered rule shape is not a win, and overlap is a
+tie because XPBD Jacobi did not overlap either. The test is not passed, and we stopped work on learned granular
+solvers.
+
+\begin{table}[t]
+\centering\small
+\caption{Three-dimensional heaps with friction: mean $\pm$ standard deviation over five initial clouds. ``$5\times
+n$'' is five substeps with $n$ updates each. Core gap: deepest hard-core gap in mm, negative means overlap.}
+\label{tab:gate}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+method & height (cm) & runout (cm) & residual speed (cm/s) & core gap \\
+\midrule
+converged solution & $13.78\pm2.71$ & $12.55\pm0.11$ & 0.000 & $+0.72$ \\
+XPBD Jacobi, 60 passes & $5.97\pm0.34$ & $14.30\pm0.14$ & 0.82 & $+0.25$ \\
+XPBD Jacobi, 100 passes & $6.65\pm0.39$ & $14.50\pm0.41$ & 0.90 & $+0.35$ \\
+XPBD Gauss--Seidel, 320 passes & $7.46\pm0.34$ & $16.47\pm0.17$ & 0.075 & $+0.26$ \\
+L-BFGS, $5\times4$ & scatters (297) & & 284 & $-2.49$ \\
+L-BFGS, $5\times8$ & $4.92\pm0.14$ & $49.4\pm1.6$ & 0.000 & $-0.20$ \\
+\midrule
+width 16, $5\times2$ & $8.42\pm0.61$ & $13.40\pm0.31$ & 0.42 & $0.00$ \\
+\textbf{width 16, $5\times4$ (registered)} & $9.35\pm0.59$ & $12.01\pm0.32$ & 0.63 & $+0.17$ \\
+width 16, $5\times8$ & $5.71\pm3.40$ & $38.6\pm26.8$ & 10.2 & $0.00$ \\
+width 16, $5\times4$, no truncation & $6.07\pm0.25$ & $22.61\pm1.36$ & 0.38 & $-1.74$ \\
+width 16, $5\times8$, truncation once per substep & $11.24\pm1.16$ & $11.58\pm0.30$ & 0.23 & $0.00$ \\
+\textbf{width 32, $5\times4$ (registered)} & $11.10\pm0.66$ & $13.74\pm0.67$ & 2.55 & $0.00$ \\
+width 32, $5\times8$ & $13.50\pm6.56$ & $15.34\pm2.19$ & 5.83 & $0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the numbers say beyond the verdict.}
+\emph{The error is a bias.} Friction that has not converged behaves like less friction, so heaps slump. Measured by
+the mean height of all spheres, a quantity we added afterwards because it does not depend on the spire, the
+networks are 19\% (width 16) and 11\% (width 32) low, and XPBD Jacobi 46 to 49\% low.
+
+\emph{More computation does not reliably help.} With eight updates per substep and the truncation applied at every
+update, the width-16 network sent four of five clouds into a boil. Applied once per substep, as in training, the
+same network improves to 11.2~cm. Width 32 scatters some clouds at two and at eight updates. Results change
+non-monotonically with the number of updates, the width, and where the truncation is applied. For a solver whose
+selling point is an adjustable budget this is the most serious defect we found.
+
+\emph{The truncation does much of the work.} Without it the registered configuration gives a low, wide puddle with
+overlapping cores.
+
+\emph{The two families settle to different heaps.} XPBD's heaps are far lower than the converged solution even at
+320 Gauss--Seidel passes. That is not an error of XPBD: its friction is decided per substep without memory and its
+contact dissipation differs from implicit Euler at 1/300~s. A network that is close to its own reference shows that
+it resembles its training objective, not that it resembles sand; the converged solution itself, with a slope near
+$48^\circ$, is steeper than dry sand.
+
+\paragraph{A control, and one configuration that does not count.} Training summed the energy only over pairs
+closer than four radii at the start of a step, which misses a contact in a few percent of training iterations. A
+network retrained with six radii still fails part B (25\% too low), so the shortcut is not the cause. With that
+network, eight updates and truncation once per substep, the heap is $13.9\pm3.3$~cm high, inside the band. We do
+not count it: it is one of 18 configurations inspected after the fact, it costs twice the registered budget, and
+the same network scatters heaps at other settings.
+
+\section{Limitations and corrections}
+
+All energies, the XPBD and position-based-fluids baselines and the port are ours; none is the authors' kernel. The
+problems are small (at most 400 vertices or 300 particles) and most results rest on one random seed; only
+Section~\ref{sec:gate} uses five. Costs are PyTorch timings on one CPU. Section~\ref{sec:zero} has no contact, so it
+says nothing about penetration-free cloth. All results use the first released checkpoint; a second checkpoint
+(\texttt{2026-12-08.pt}) and a deformable-body release of 14 December were not tested. The spheres cannot rotate. The narrow
+networks come from one recipe and one seed each, without tuning or ablation.
+
+Several things did not go as registered, and we list them. The first heap test was unsound and was repaired once
+(Section~\ref{sec:gate}). The reference solver was registered to stop when the largest gradient component fell below $10^{-8}$~N and
+reached about $10^{-5}$~N in its worst substep (a sphere weighs $\sci{2}{-2}$~N). Two changes to the heap test were made before any
+outcome existed (a loose cloud instead of a column, 300 spheres instead of 500). The mean-height measure, the
+control network and the alternative truncation schedule were added after seeing results and are labelled as such.
+Of the predictions we wrote down, a good number were wrong in both directions: we expected the released network to
+lose to XPBD at equal passes and it won; we expected the height-field water to work and it failed.
+
+\section{Conclusion}
+
+Read as an optimizer, the released NeDO network is more general than its training suggests and less special than
+its cloth results suggest. It minimises implicit steps of ropes, membranes, mesh-free particles and SPH water
+without change. Outside cloth and contact-switching particles a classical solver given the same evaluations does
+better, and the network's reach ends where conditioning gets hard or the inertia term is missing. Training a much
+smaller network for particles is cheap and works in the frictionless case; with friction in three dimensions our
+networks carry a bias toward weaker friction and react erratically to their budget. The authors name training with
+the truncation in the loop as their next step \cite{nedo}; our results suggest it is the first thing a granular
+version would need, together with a reference and an incumbent that share one friction model.
+
+\paragraph{Code and data.} \url{https://github.com/iamGeoWat/nedo-beyond-cloth}. Every number in this report is read from stored result
+files by the scripts in that repository.
+
+\paragraph{Statement on the use of AI tools.} This study was carried out with Claude Code, an AI coding assistant
+made by Anthropic, working at the author's direction between 7 and 21 December 2026. The author posed the two
+questions (whether NeDO can be used as released outside cloth, and whether small networks can be trained by its
+method for other systems), chose which directions to pursue and which to drop, asked for the water tests, and
+agreed the pass-or-stop test of Section~\ref{sec:gate} and its consequence before it was run. The assistant wrote
+the CPU port, the energies, the baselines and the training and evaluation code; wrote down the predictions and
+criteria; ran every experiment; analysed the results; drew the figures; and drafted this text, including this
+statement. The errors reported in Sections~\ref{sec:narrow}, \ref{sec:gate} and the limitations (an unsound first
+test, an overlooked code release) were the assistant's and were found and corrected by it. The author has read the
+manuscript and takes responsibility for its content.
+
+\begin{thebibliography}{99}\small
+\bibitem{nedo} J. Zhou, C. Zhou, J. Cao, M. Macklin, A. H. Chen. Neural Deformable Optimizer. arXiv:2612.31513,
+2026. Code: \url{https://github.com/zhojyu/nedo}.
+\bibitem{xpbd} M. Macklin, M. M\"uller, N. Chentanez. XPBD: position-based simulation of compliant constrained
+dynamics. In \emph{Motion in Games}, 2016.
+\bibitem{smallsteps} M. Macklin, K. Storey, M. Lu, P. Terdiman, N. Chentanez, S. Jeschke, M. M\"uller. Small steps
+in physics simulation. In \emph{Symposium on Computer Animation}, 2019.
+\bibitem{l2l} M. Andrychowicz, M. Denil, S. G\'omez, M. W. Hoffman, D. Pfau, T. Schaul, B. Shillingford, N. de
+Freitas. Learning to learn by gradient descent by gradient descent. In \emph{NeurIPS}, 2016.
+\bibitem{metamizer} N. Wandel, S. Schulz, R. Klein. Metamizer: a versatile neural optimizer for fast and accurate
+physics simulations. In \emph{ICLR}, 2025. arXiv:2410.19746.
+\bibitem{fnopt} R. Chen, T. Tran, S. Parashar. FNOPT: resolution-agnostic, self-supervised cloth simulation using
+meta-optimization with Fourier neural operators. In \emph{WACV}, 2026. arXiv:2512.05762.
+\bibitem{dat} A. H. Chen, J. Hsu, Y. Ayman, M. Macklin. Divide and Truncate: a penetration and inversion free
+framework for coupled multi-physics system. In \emph{ACM SIGGRAPH Conference Papers}, 2026.
+\bibitem{vbd} A. H. Chen, Z. Liu, Y. Yang, C. Yuksel. Vertex block descent. \emph{ACM Transactions on Graphics},
+43(4), 2024.
+\bibitem{lbfgs} D. C. Liu, J. Nocedal. On the limited memory BFGS method for large scale optimization.
+\emph{Mathematical Programming}, 45:503--528, 1989.
+\bibitem{baraff} D. Baraff, A. Witkin. Large steps in cloth simulation. In \emph{SIGGRAPH}, 1998.
+\bibitem{sph} J. J. Monaghan. Smoothed particle hydrodynamics. \emph{Annual Review of Astronomy and Astrophysics},
+30:543--574, 1992.
+\bibitem{mueller03} M. M\"uller, D. Charypar, M. Gross. Particle-based fluid simulation for interactive
+applications. In \emph{Symposium on Computer Animation}, 2003.
+\bibitem{pbf} M. Macklin, M. M\"uller. Position based fluids. \emph{ACM Transactions on Graphics}, 32(4), 2013.
+\bibitem{ipc} M. Li, Z. Ferguson, T. Schneider, T. Langlois, D. Zorin, D. Panozzo, C. Jiang, D. M. Kaufman.
+Incremental potential contact: intersection- and inversion-free, large-deformation dynamics. \emph{ACM Transactions
+on Graphics}, 39(4), 2020.
+\bibitem{cundall} P. A. Cundall, O. D. L. Strack. A discrete numerical model for granular assemblies.
+\emph{G\'eotechnique}, 29(1):47--65, 1979.
+\end{thebibliography}
+
+\end{document}

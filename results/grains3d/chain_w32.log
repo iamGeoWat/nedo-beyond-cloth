@@ -1,0 +1,38 @@
+== 14:17 eval_grains3d.py reference
+== 14:31 eval_grains3d.py network results/train/g3d_w32.pt
+probe.py:65: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return float(value), grad.detach().masked_fill(self.pinned[:, None], 0)
+g3d_w32, 5 x 4, seed 0                   height 12.03 cm   runout  12.79 cm   jitter   3.104 cm/s   deepest core gap  +0.20 mm   (11 s, residual 7e+00 N)
+g3d_w32, 5 x 4, seed 1                   height 11.12 cm   runout  14.26 cm   jitter   3.264 cm/s   deepest core gap  +0.00 mm   (11 s, residual 5e+00 N)
+g3d_w32, 5 x 4, seed 2                   height 10.38 cm   runout  13.47 cm   jitter   2.377 cm/s   deepest core gap  +0.00 mm   (10 s, residual 6e+00 N)
+g3d_w32, 5 x 4, seed 3                   height 10.58 cm   runout  13.67 cm   jitter   2.453 cm/s   deepest core gap  +0.31 mm   (10 s, residual 6e+00 N)
+g3d_w32, 5 x 4, seed 4                   height 11.42 cm   runout  14.48 cm   jitter   1.543 cm/s   deepest core gap  +0.22 mm   (10 s, residual 7e+00 N)
+g3d_w32, 5 x 2, seed 0                   height  4.84 cm   runout  26.81 cm   jitter   5.201 cm/s   deepest core gap  +0.00 mm   (7 s, residual 8e+00 N)
+g3d_w32, 5 x 2, seed 1                   height  7.81 cm   runout  15.78 cm   jitter   1.459 cm/s   deepest core gap  +0.00 mm   (7 s, residual 8e+00 N)
+g3d_w32, 5 x 2, seed 2                   height  9.19 cm   runout  16.03 cm   jitter   2.210 cm/s   deepest core gap  +0.00 mm   (7 s, residual 8e+00 N)
+g3d_w32, 5 x 2, seed 3                   height  7.63 cm   runout  15.54 cm   jitter   1.926 cm/s   deepest core gap  +0.00 mm   (7 s, residual 8e+00 N)
+g3d_w32, 5 x 2, seed 4                   height  9.34 cm   runout  15.35 cm   jitter   2.114 cm/s   deepest core gap  +0.00 mm   (7 s, residual 9e+00 N)
+g3d_w32, 5 x 8, seed 0                   height  7.58 cm   runout  16.38 cm   jitter   2.524 cm/s   deepest core gap  +0.00 mm   (17 s, residual 7e+00 N)
+g3d_w32, 5 x 8, seed 1                   height 23.48 cm   runout  13.14 cm   jitter  10.394 cm/s   deepest core gap  +0.08 mm   (17 s, residual 6e+00 N)
+g3d_w32, 5 x 8, seed 2                   height 15.39 cm   runout  13.74 cm   jitter   4.466 cm/s   deepest core gap  +0.00 mm   (14 s, residual 7e+00 N)
+g3d_w32, 5 x 8, seed 3                   height 13.39 cm   runout  14.88 cm   jitter   9.613 cm/s   deepest core gap  +0.08 mm   (14 s, residual 6e+00 N)
+g3d_w32, 5 x 8, seed 4                   height  7.65 cm   runout  18.59 cm   jitter   2.169 cm/s   deepest core gap  +0.00 mm   (14 s, residual 9e+00 N)
+g3d_w32, 5 x 4, no truncation, seed 0    height  6.99 cm   runout  25.81 cm   jitter   0.773 cm/s   deepest core gap  -0.74 mm   (6 s, residual 1e+01 N)
+g3d_w32, 5 x 4, no truncation, seed 1    height  7.27 cm   runout  22.62 cm   jitter   0.070 cm/s   deepest core gap  -0.12 mm   (6 s, residual 1e+01 N)
+g3d_w32, 5 x 4, no truncation, seed 2    height  7.25 cm   runout  24.07 cm   jitter   0.706 cm/s   deepest core gap  -0.55 mm   (6 s, residual 1e+01 N)
+g3d_w32, 5 x 4, no truncation, seed 3    height  8.10 cm   runout  24.12 cm   jitter   0.612 cm/s   deepest core gap  -0.41 mm   (6 s, residual 1e+01 N)
+g3d_w32, 5 x 4, no truncation, seed 4    height  6.99 cm   runout  25.39 cm   jitter   1.486 cm/s   deepest core gap  -0.80 mm   (6 s, residual 1e+01 N)
+g3d_w32, 5 x 4, truncation at the end, seed 0 height 10.67 cm   runout  14.27 cm   jitter   3.896 cm/s   deepest core gap  +0.00 mm   (6 s, residual 7e+00 N)
+g3d_w32, 5 x 4, truncation at the end, seed 1 height  9.63 cm   runout  14.85 cm   jitter   2.754 cm/s   deepest core gap  +0.01 mm   (7 s, residual 5e+00 N)
+g3d_w32, 5 x 4, truncation at the end, seed 2 height 15.22 cm   runout  15.29 cm   jitter   1.799 cm/s   deepest core gap  +0.00 mm   (6 s, residual 6e+00 N)
+g3d_w32, 5 x 4, truncation at the end, seed 3 height 10.52 cm   runout  15.02 cm   jitter   2.255 cm/s   deepest core gap  +0.02 mm   (6 s, residual 6e+00 N)
+g3d_w32, 5 x 4, truncation at the end, seed 4 height 11.68 cm   runout  13.73 cm   jitter   2.088 cm/s   deepest core gap  +0.01 mm   (6 s, residual 6e+00 N)
+g3d_w32, 5 x 8, truncation at the end, seed 0 height 15.50 cm   runout  15.08 cm   jitter   5.224 cm/s   deepest core gap  +0.00 mm   (10 s, residual 8e+00 N)
+g3d_w32, 5 x 8, truncation at the end, seed 1 height 12.11 cm   runout  15.82 cm   jitter   6.157 cm/s   deepest core gap  +0.00 mm   (10 s, residual 7e+00 N)
+g3d_w32, 5 x 8, truncation at the end, seed 2 height 15.89 cm   runout  15.91 cm   jitter   5.455 cm/s   deepest core gap  +0.00 mm   (10 s, residual 8e+00 N)
+g3d_w32, 5 x 8, truncation at the end, seed 3 height 12.32 cm   runout  16.09 cm   jitter   3.517 cm/s   deepest core gap  +0.00 mm   (10 s, residual 7e+00 N)
+g3d_w32, 5 x 8, truncation at the end, seed 4 height 13.38 cm   runout  15.39 cm   jitter   4.412 cm/s   deepest core gap  +0.00 mm   (10 s, residual 8e+00 N)
+== 14:36 eval_grains3d.py xpbd
+== 14:36 eval_grains3d.py lbfgs
+== 14:36 done

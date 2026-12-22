@@ -1,0 +1,134 @@
+{
+ "reference: implicit, converged": {
+  "mean_compression_pct": 0.10337750891778513,
+  "max_compression_pct": 2.3771442678214294,
+  "settled_compression_pct": 0.10003478321603794,
+  "height_cm": 18.084327959619458,
+  "jitter_cm_s": 23.015112459613565,
+  "closest_pair_in_spacings": 0.10352897523059562,
+  "finite": true,
+  "seconds": 51.9
+ },
+ "position-based fluids, B=5": {
+  "mean_compression_pct": 0.5019760421481899,
+  "max_compression_pct": 46.504565363676775,
+  "settled_compression_pct": 0.5471570600589413,
+  "height_cm": 46.779707394286355,
+  "jitter_cm_s": 134.32079735028623,
+  "closest_pair_in_spacings": 0.009904469380120339,
+  "finite": true,
+  "seconds": 1.6
+ },
+ "NeDO 5 x 1, B=5": {
+  "finite": false,
+  "seconds": 0.3
+ },
+ "L-BFGS 5 x 1, B=5": {
+  "finite": false,
+  "seconds": 0.3
+ },
+ "position-based fluids, B=10": {
+  "mean_compression_pct": 0.2680902714866394,
+  "max_compression_pct": 6.222541163295614,
+  "settled_compression_pct": 0.262116163629,
+  "height_cm": 18.177769666912727,
+  "jitter_cm_s": 29.668658760927237,
+  "closest_pair_in_spacings": 0.10396029292019279,
+  "finite": true,
+  "seconds": 3.0
+ },
+ "NeDO 5 x 2, B=10": {
+  "mean_compression_pct": 0.09214103129735922,
+  "max_compression_pct": 5.647010340605552,
+  "settled_compression_pct": 0.09298828937665837,
+  "height_cm": 21.09330842479738,
+  "jitter_cm_s": 32.901787938872104,
+  "closest_pair_in_spacings": 0.10319809896894638,
+  "finite": true,
+  "seconds": 4.2
+ },
+ "L-BFGS 5 x 2, B=10": {
+  "finite": false,
+  "seconds": 0.3
+ },
+ "position-based fluids, B=20": {
+  "mean_compression_pct": 0.1712935651354526,
+  "max_compression_pct": 6.932282195288519,
+  "settled_compression_pct": 0.17293045030425536,
+  "height_cm": 18.01385149225682,
+  "jitter_cm_s": 26.369800222147404,
+  "closest_pair_in_spacings": 0.11775022337516901,
+  "finite": true,
+  "seconds": 3.5
+ },
+ "NeDO 5 x 4, B=20": {
+  "mean_compression_pct": 0.10727975637626237,
+  "max_compression_pct": 4.479190717140469,
+  "settled_compression_pct": 0.10709237023147745,
+  "height_cm": 18.827848374246823,
+  "jitter_cm_s": 20.809572966320996,
+  "closest_pair_in_spacings": 0.11012496779529644,
+  "finite": true,
+  "seconds": 5.7
+ },
+ "L-BFGS 5 x 4, B=20": {
+  "mean_compression_pct": 0.3921000239608066,
+  "max_compression_pct": 20.293890610513877,
+  "settled_compression_pct": 0.2844170473585502,
+  "height_cm": 19.854518685141876,
+  "jitter_cm_s": 22.22616317660835,
+  "closest_pair_in_spacings": 0.15162638440327134,
+  "finite": true,
+  "seconds": 2.3
+ },
+ "position-based fluids, B=40": {
+  "mean_compression_pct": 0.1242657898796281,
+  "max_compression_pct": 5.577889071457154,
+  "settled_compression_pct": 0.12479681668832615,
+  "height_cm": 18.588114721916718,
+  "jitter_cm_s": 33.01770764105973,
+  "closest_pair_in_spacings": 0.11195878898202051,
+  "finite": true,
+  "seconds": 4.8
+ },
+ "NeDO 5 x 8, B=40": {
+  "mean_compression_pct": 0.10010741313282005,
+  "max_compression_pct": 2.1062714894757972,
+  "settled_compression_pct": 0.09750789665762502,
+  "height_cm": 18.22640654430855,
+  "jitter_cm_s": 25.263627753237074,
+  "closest_pair_in_spacings": 0.11177295004632101,
+  "finite": true,
+  "seconds": 7.8
+ },
+ "L-BFGS 5 x 8, B=40": {
+  "mean_compression_pct": 0.11537089026443577,
+  "max_compression_pct": 3.8106545012641213,
+  "settled_compression_pct": 0.1038814370800175,
+  "height_cm": 19.07430883804079,
+  "jitter_cm_s": 20.15776081722674,
+  "closest_pair_in_spacings": 0.10771071047249985,
+  "finite": true,
+  "seconds": 3.6
+ },
+ "position-based fluids, B=80": {
+  "mean_compression_pct": 0.11011008504229257,
+  "max_compression_pct": 6.479885788091422,
+  "settled_compression_pct": 0.10497111358324501,
+  "height_cm": 18.203172017023526,
+  "jitter_cm_s": 30.145186205228146,
+  "closest_pair_in_spacings": 0.1410104411814829,
+  "finite": true,
+  "seconds": 9.6
+ },
+ "position-based fluids, B=160": {
+  "mean_compression_pct": 0.10531026796895976,
+  "max_compression_pct": 7.781389132378602,
+  "settled_compression_pct": 0.10272747886545064,
+  "height_cm": 18.446983135557804,
+  "jitter_cm_s": 34.44200224520024,
+  "closest_pair_in_spacings": 0.15711897844347336,
+  "finite": true,
+  "seconds": 19.3
+ }
+}
