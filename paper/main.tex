@@ -1,3 +1,4 @@
+\RequirePackage{iftex}\ifpdftex\pdfoutput=1\fi
 \documentclass[10pt]{article}
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage[T1]{fontenc}
@@ -32,7 +33,7 @@ solvers only on cloth near its training setting and on particles whose contacts 
 preconditioned conjugate gradients is 5 to 54 times closer to the solution after ten evaluations.
 (2) Its limit is conditioning, not the kind of problem: larger time steps and stiffer contacts degrade it at the
 rate of the best classical first-order methods, it diverges at contact stiffness $\kdt=250$, and it fails without an
-inertia term (statics, Poisson, a height-field wave equation).
+inertia term (statics, Poisson) and on a height-field wave equation.
 (3) A 3{,}574-parameter network of the same design can be trained from scratch for particles without labels in
 20 to 90 minutes on the CPU, after three changes to the recipe. In two dimensions without friction it matches the
 released network frame for frame. On the test we registered as decisive, three-dimensional heaps with friction, it
