@@ -4,7 +4,7 @@ Code, stored results and paper for an independent probe of the Neural Deformable
 ([NeDO](https://github.com/zhojyu/nedo), arXiv:2612.31513) on problems it was not trained on: ropes, pressurised
 membranes, mesh-free particles, water as SPH particles, and granular heaps.
 
-- Paper: [`paper/main.pdf`](paper/main.pdf)
+- Paper: [`paper/main.pdf`](paper/main.pdf), also on alphaXiv (AI Track): https://www.alphaxiv.org/abs/2612.nedo-outside-cloth
 - Predictions and pass-or-stop criteria, written before the runs: [`PREDICTIONS.md`](PREDICTIONS.md)
 - Working notes with every table (Chinese): [`NOTES.zh.md`](NOTES.zh.md)
 
